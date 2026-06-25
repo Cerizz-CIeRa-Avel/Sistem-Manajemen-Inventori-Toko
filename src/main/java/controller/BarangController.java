@@ -14,6 +14,7 @@ import view.FormBarang;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.SwingWorker;
 
 public class BarangController {
     
@@ -131,6 +132,31 @@ public class BarangController {
             b.getId(), b.getKodeBarang(), b.getNamaBarang(), 
             b.getHargaBeli(), b.getHargaJual(), b.getStok()
         });
+        }
     }
+    
+    public void refreshData() {
+    view.getProgressBar().setVisible(true);
+
+    SwingWorker<List<Barang>, Void> worker = new SwingWorker<>() {
+        protected List<Barang> doInBackground() throws Exception {
+            return barangDAO.findAll(); 
+        }
+
+        protected void done() {
+            try {
+                List<Barang> data = get();
+                tableModel.setRowCount(0);
+                for (Barang b : data) {
+                    tableModel.addRow(new Object[]{b.getId(), b.getNamaBarang(), b.getStok()});
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            } finally {
+                view.getProgressBar().setVisible(false);
+            }
+        }
+    };
+    worker.execute();
 }
 }

@@ -8,6 +8,8 @@ package view;
  *
  * @author User
  */
+import javax.swing.JOptionPane;
+
 public class MainMenu extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(MainMenu.class.getName());
@@ -17,6 +19,7 @@ public class MainMenu extends javax.swing.JFrame {
      */
     public MainMenu() {
         initComponents();
+        this.setExtendedState(MAXIMIZED_BOTH);
     }
 
     /**
@@ -28,39 +31,62 @@ public class MainMenu extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jDesktopPane1 = new javax.swing.JDesktopPane();
         jMenuBar1 = new javax.swing.JMenuBar();
         jMenu1 = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        menuBarang = new javax.swing.JMenuItem();
+        menuSupplier = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
-        jMenuItem3 = new javax.swing.JMenuItem();
-        jMenuItem4 = new javax.swing.JMenuItem();
-        jMenu3 = new javax.swing.JMenu();
+        menuBarangMasuk = new javax.swing.JMenuItem();
+        menuBarangKeluar = new javax.swing.JMenuItem();
+        menuLaporan = new javax.swing.JMenu();
+        menuKeluar = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
+        javax.swing.GroupLayout jDesktopPane1Layout = new javax.swing.GroupLayout(jDesktopPane1);
+        jDesktopPane1.setLayout(jDesktopPane1Layout);
+        jDesktopPane1Layout.setHorizontalGroup(
+            jDesktopPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 774, Short.MAX_VALUE)
+        );
+        jDesktopPane1Layout.setVerticalGroup(
+            jDesktopPane1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 391, Short.MAX_VALUE)
+        );
+
         jMenu1.setText("Master");
+        jMenu1.addActionListener(this::jMenu1ActionPerformed);
 
-        jMenuItem1.setText("Barang");
-        jMenu1.add(jMenuItem1);
+        menuBarang.setText("Barang");
+        menuBarang.addActionListener(this::menuBarangActionPerformed);
+        jMenu1.add(menuBarang);
 
-        jMenuItem2.setText("Supplier");
-        jMenu1.add(jMenuItem2);
+        menuSupplier.setText("Supplier");
+        menuSupplier.addActionListener(this::menuSupplierActionPerformed);
+        jMenu1.add(menuSupplier);
 
         jMenuBar1.add(jMenu1);
 
         jMenu2.setText("Transaksi");
 
-        jMenuItem3.setText("Barang Masuk");
-        jMenu2.add(jMenuItem3);
+        menuBarangMasuk.setText("Barang Masuk");
+        menuBarangMasuk.addActionListener(this::menuBarangMasukActionPerformed);
+        jMenu2.add(menuBarangMasuk);
 
-        jMenuItem4.setText("Barang Keluar");
-        jMenu2.add(jMenuItem4);
+        menuBarangKeluar.setText("Barang Keluar");
+        menuBarangKeluar.addActionListener(this::menuBarangKeluarActionPerformed);
+        jMenu2.add(menuBarangKeluar);
 
         jMenuBar1.add(jMenu2);
 
-        jMenu3.setText("Laporan");
-        jMenuBar1.add(jMenu3);
+        menuLaporan.setText("Laporan");
+        menuLaporan.addActionListener(this::menuLaporanActionPerformed);
+        jMenuBar1.add(menuLaporan);
+
+        menuKeluar.setText("Keluar");
+        menuKeluar.addActionListener(this::menuKeluarActionPerformed);
+        jMenuBar1.add(menuKeluar);
 
         setJMenuBar(jMenuBar1);
 
@@ -68,15 +94,52 @@ public class MainMenu extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jDesktopPane1)
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 277, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jDesktopPane1)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jMenu1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu1ActionPerformed
+      
+    }//GEN-LAST:event_jMenu1ActionPerformed
+
+    private void menuSupplierActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuSupplierActionPerformed
+        new FormSupplier().setVisible(true);
+    }//GEN-LAST:event_menuSupplierActionPerformed
+
+    private void menuBarangKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBarangKeluarActionPerformed
+        new FormBarangKeluar().setVisible(true);
+    }//GEN-LAST:event_menuBarangKeluarActionPerformed
+
+    private void menuBarangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBarangActionPerformed
+        new FormBarang().setVisible(true);
+    }//GEN-LAST:event_menuBarangActionPerformed
+
+    private void menuBarangMasukActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuBarangMasukActionPerformed
+        new FormBarangMasuk().setVisible(true);
+    }//GEN-LAST:event_menuBarangMasukActionPerformed
+
+    private void menuLaporanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuLaporanActionPerformed
+        new FormLaporan().setVisible(true);
+    }//GEN-LAST:event_menuLaporanActionPerformed
+
+    private void menuKeluarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_menuKeluarActionPerformed
+        int konfirmasi = JOptionPane.showConfirmDialog(this, "Yakin ingin keluar?", "Keluar", JOptionPane.YES_NO_OPTION);
+        if (konfirmasi == JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
+    }//GEN-LAST:event_menuKeluarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -104,13 +167,15 @@ public class MainMenu extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JDesktopPane jDesktopPane1;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
-    private javax.swing.JMenu jMenu3;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
-    private javax.swing.JMenuItem jMenuItem3;
-    private javax.swing.JMenuItem jMenuItem4;
+    private javax.swing.JMenuItem menuBarang;
+    private javax.swing.JMenuItem menuBarangKeluar;
+    private javax.swing.JMenuItem menuBarangMasuk;
+    private javax.swing.JMenu menuKeluar;
+    private javax.swing.JMenu menuLaporan;
+    private javax.swing.JMenuItem menuSupplier;
     // End of variables declaration//GEN-END:variables
 }
